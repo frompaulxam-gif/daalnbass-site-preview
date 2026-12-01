@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daal &amp; Bass (concept preview)</title>
+<meta name="description" content="Clothing, records and raves from Daal &amp; Bass. Home of Aisle by Aisle. Private design concept.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/identity/globe.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=18">
+</head>
+<body data-section="home">
+<a class="skip" href="#view">Skip to content</a>
+
+<div class="pillbar">
+  <nav class="pill" aria-label="Main">
+    <a class="logo" href="#/" aria-label="Daal &amp; Bass, home"><img src="assets/identity/daal-and-bass.svg" alt=""></a>
+    <a class="v" href="#/rave" data-route="rave">Rave</a>
+    <a class="v" href="#/listen" data-route="listen">Listen</a>
+    <a class="v" href="#/watch" data-route="watch">Watch</a>
+    <a class="v" href="#/read" data-route="read">Read</a>
+    <a class="v wear" href="#/wear" data-route="wear">Wear</a>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="v" id="bagBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="bag-word">Basket</span><span class="count" id="bagCount" aria-label="items in basket">0</span></button>
+  </nav>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div class="signup">
+        <h2>Get the drop first</h2>
+        <p>New drops, raves and releases, straight to your inbox. One email when something lands, nothing more.</p>
+        <form id="signup" novalidate>
+          <label class="sr-only" for="em">Email address</label>
+          <input id="em" type="email" placeholder="Your email" autocomplete="email">
+          <button type="submit">Sign up</button>
+        </form>
+      </div>
+      <div class="passport" id="passport" aria-live="polite"></div>
+    </div>
+    <div class="cols">
+      <div><h4>Explore</h4><ul>
+        <li><a href="#/rave">Rave · events and tickets</a></li>
+        <li><a href="#/listen">Listen · releases and mixes</a></li>
+        <li><a href="#/watch">Watch · videos and series</a></li>
+        <li><a href="#/read">Read · stories and editorial</a></li>
+        <li><a href="#/wear">Wear · clothing and accessories</a></li>
+      </ul></div>
+      <div><h4>Info</h4><ul>
+        <li><a href="#/about">About</a></li>
+        <li><a href="#/contact">Contact</a></li>
+        <li><a href="#/faq">FAQ</a></li>
+        <li><a class="out" href="https://forms.gle/QsTf2xPgKFc9ZQVYA" target="_blank" rel="noopener">Send us music</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="#/shipping">Shipping</a></li>
+        <li><a href="#/returns">Returns</a></li>
+        <li><a href="#/privacy">Privacy</a></li>
+        <li><a href="#/terms">Terms</a></li>
+      </ul></div>
+      <div><h4>Social</h4><ul>
+        <li><a class="out" href="https://www.instagram.com/daalnbass/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="out" href="https://www.tiktok.com/@daalnbass" target="_blank" rel="noopener">TikTok</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <div class="globe" id="footGlobe"></div>
+      <span>Daal &amp; Bass Ltd · company no. 16671886 · 84 High Street, Leicester LE1 5YP</span>
+      <span>Private design concept, 1 December 2026. Not a live shop.</span>
+      <span>Garment artwork: Elusiv Ltd design sheets. Campaign photos are AI concept studies.</span>
+    </div>
+  </div>
+</footer>
+
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="dh"><h2 id="drawerTitle">Basket</h2><button id="drawerClose">Close</button></div>
+  <div class="items" id="bagItems"></div>
+  <div class="df">
+    <button class="btn" id="checkoutBtn" aria-disabled="true">Checkout (preview)</button>
+    <p class="note">Checkout is not connected in this concept. In production this hands over to Shopify guest checkout.</p>
+  </div>
+</aside>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="bar"><span id="lbCap"></span><span><button id="lbFit">Actual size</button> <button id="lbClose">Close</button></span></div>
+  <div class="pane"><img id="lbImg" alt="" class="fit"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=19"></script>
+</body>
+</html>
