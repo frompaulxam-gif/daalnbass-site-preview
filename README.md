@@ -25,7 +25,7 @@ Images live in `assets/`, one folder per section.
 
 Tips:
 - Pages are addressed by `#/wear`, `#/wear/<product id>`, `#/read/<story>`, so there is one HTML file only.
-- After editing `site.css` or `app.js`, raise the `?v=` number where `index.html` loads it (CSS near the top, JS at the bottom) (for example `app.js?v=22` to `app.js?v=23`). Otherwise browsers may keep showing the old version.
+- After editing `site.css` or `app.js`, raise the `?v=` number where `index.html` loads it (CSS near the top, JS at the bottom), for example `app.js?v=22` to `app.js?v=23`. Otherwise browsers may keep showing the old version.
 - Check phone layouts with the browser's device toolbar at 375 wide. Everything 600px and narrower uses the phone layout.
 - House rules from the client: always write "Daal & Bass" in full (never "D&B"). Buttons use + or - or no symbol, never arrows. Copy follows Nico's voice guide.
 - Live preview: https://frompaulxam-gif.github.io/daalnbass-site-preview/ (code: https://github.com/frompaulxam-gif/daalnbass-site-preview). Ask Paul for access if you want to push changes there directly.
