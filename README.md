@@ -7,6 +7,28 @@ Private design concept, 1 December 2026. Not a live shop. Nothing can be bought,
 - Quick look: double click `index.html`. Everything works except playing YouTube episodes inside the page (they open on YouTube instead).
 - Full version: double click `start-preview.command`. It runs a small local web server and opens the site in your browser, so episodes play in the page too.
 - Fonts load from Google Fonts, so you need to be online.
+- Nothing to install. It is plain HTML, CSS and JavaScript: no build step, no npm, no Shopify theme yet. Any code editor works (VS Code is fine).
+- `start-preview.command` is for Mac. On Windows, open a terminal in this folder and run `python serve.py 8744`, then go to http://localhost:8744/ in your browser.
+- If macOS blocks `start-preview.command` the first time, right click it and choose Open.
+
+## Making changes
+
+Three files do everything:
+
+| File | What is in it |
+|---|---|
+| `index.html` | The parts on every page: the black pill nav, the phone menu, the footer, the basket drawer |
+| `app.js` | All content and pages. Products, prices, home slides, episodes, stories and events are lists near the top (search for `var P =`, `var PRICE`, `var HERO`, `var EPISODES`, `var POSTS`). Each page is a function further down (`viewHome`, `viewWear`, `viewProduct`, `viewRave`, `viewListen`, `viewWatch`, `viewRead`, `viewArticle`) |
+| `site.css` | All styling. Each section sets its own colours through `body[data-section="..."]`. The phone layout (Palace style menu and swipe home) is the last block in the file |
+
+Images live in `assets/`, one folder per section.
+
+Tips:
+- Pages are addressed by `#/wear`, `#/wear/<product id>`, `#/read/<story>`, so there is one HTML file only.
+- After editing `site.css` or `app.js`, raise the `?v=` number where `index.html` loads it (CSS near the top, JS at the bottom) (for example `app.js?v=22` to `app.js?v=23`). Otherwise browsers may keep showing the old version.
+- Check phone layouts with the browser's device toolbar at 375 wide. Everything 600px and narrower uses the phone layout.
+- House rules from the client: always write "Daal & Bass" in full (never "D&B"). Buttons use + or - or no symbol, never arrows. Copy follows Nico's voice guide.
+- Live preview: https://frompaulxam-gif.github.io/daalnbass-site-preview/ (code: https://github.com/frompaulxam-gif/daalnbass-site-preview). Ask Paul for access if you want to push changes there directly.
 
 ## The idea
 
