@@ -401,7 +401,7 @@
     var shown = items.filter(function (x) { return listenFilter === "all" || x.k === listenFilter; });
     return '<div class="page"><div class="wrap">' +
       '<section class="sv">' +
-      '<div class="sv-top"><span class="sv-mark">D&amp;B RECORDS</span><nav class="sv-tabs" aria-label="Listen">' +
+      '<div class="sv-top"><span class="sv-mark">DAAL &amp; BASS RECORDS</span><nav class="sv-tabs" aria-label="Listen">' +
       '<a href="#/listen" data-jump="sv-list">Releases</a><a href="#/listen" data-jump="sv-list">Mixes</a><a href="' + L.playlist + '" target="_blank" rel="noopener">Playlist</a></nav></div>' +
       '<div class="sv-body"><div class="sv-left">' + vinyl() + "</div>" +
       '<div class="sv-right"><h1 tabindex="-1">Bally-M</h1><p class="sv-genre">Punjabi jungle · Realist EP · DAAL001 · 28 Aug 2026</p>' +
