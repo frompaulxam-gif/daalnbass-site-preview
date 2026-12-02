@@ -245,11 +245,14 @@
     var tees = P.filter(function (p) { return p.cat === "tee"; });
     var hero = '<section class="hero" aria-label="Featured"><div class="hero-card" id="heroCard" data-sec="wear">' +
       HERO.map(function (s, i) {
-        return '<div class="slide' + (s.contain ? " contain" : "") + (i === 0 ? " on" : "") + '" data-i="' + i + '"><img src="' + s.img + '" alt="' + esc(s.alt) + '" style="object-position:' + (s.pos || "50% 50%") + '"' + (i < 2 ? "" : ' loading="lazy"') + "></div>";
+        return '<div class="slide' + (s.contain ? " contain" : "") + (i === 0 ? " on" : "") + '" data-i="' + i + '"><img src="' + s.img + '" alt="' + esc(s.alt) + '" draggable="false" style="object-position:' + (s.pos || "50% 50%") + '"' + (i < 2 ? "" : ' loading="lazy"') + "></div>";
       }).join("") +
       '<h1 class="sr-only" tabindex="-1">Daal &amp; Bass</h1><ul class="hero-list" id="heroList">' + HERO.map(function (s, i) {
         return '<li><a href="' + s.href + '" data-i="' + i + '" data-sec="' + s.href.split("/")[1] + '"' + (i === 0 ? ' class="on"' : "") + ">" + esc(s.t) + "</a></li>";
       }).join("") + "</ul>" +
+      '<div class="hero-titles" id="heroTitles" aria-live="polite">' + HERO.map(function (s, i) {
+        return '<p class="ht" data-i="' + i + '" data-sec="' + s.href.split("/")[1] + '"' + (i === 0 ? "" : ' aria-hidden="true"') + '>' + esc(s.t) + "</p>";
+      }).join("") + "</div>" +
       '<div class="hero-cta"><a class="btn" id="heroCta" href="' + HERO[0].href + '">' + HERO[0].cta + "</a></div>" +
       "</div></section>";
 
@@ -282,6 +285,54 @@
     card.querySelectorAll("#heroList a").forEach(function (a) { a.classList.toggle("on", +a.getAttribute("data-i") === heroI); });
     var cta = document.getElementById("heroCta"); cta.href = HERO[heroI].href; cta.textContent = HERO[heroI].cta;
     card.setAttribute("data-sec", HERO[heroI].href.split("/")[1]);
+    heroTitles();
+  }
+  /* phone hero: one title at a time on a sideways track, like Palace */
+  var heroDx = 0, PHONE = window.matchMedia("(max-width: 600px)");
+  function heroTitles() {
+    var box = document.getElementById("heroTitles"), cta = document.getElementById("heroCta"); if (!box) return;
+    if (PHONE.matches && cta) box.style.right = (cta.offsetWidth + 24) + "px";
+    var w = box.clientWidth || 1, n = HERO.length;
+    box.querySelectorAll(".ht").forEach(function (el) {
+      var r = ((+el.getAttribute("data-i") - heroI) % n + n) % n; if (r > n / 2) r -= n;
+      var off = r * w + heroDx;
+      el.style.transform = "translate3d(" + off.toFixed(1) + "px, -50%, 0)";
+      el.style.opacity = heroDx ? Math.max(0, 1 - 1.15 * Math.abs(off) / w).toFixed(3) : (r === 0 ? "1" : "0");
+      if (r === 0) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", "true");
+    });
+  }
+  function setupSwipe() {
+    var card = document.getElementById("heroCard"), box = document.getElementById("heroTitles");
+    if (!card || !box) return;
+    var sx = null, sy = 0, st = 0, dx = 0, drag = null, moved = false;
+    card.addEventListener("pointerdown", function (e) {
+      if (!PHONE.matches || (e.pointerType === "mouse" && e.button !== 0)) return;
+      sx = e.clientX; sy = e.clientY; st = Date.now(); dx = 0; drag = null; moved = false;
+      clearInterval(heroTimer);
+    });
+    card.addEventListener("pointermove", function (e) {
+      if (sx === null) return;
+      dx = e.clientX - sx; var dy = e.clientY - sy;
+      if (drag === null) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag = true; moved = true; box.classList.add("dragging"); try { card.setPointerCapture(e.pointerId); } catch (x) {} }
+        else if (Math.abs(dy) > 8) { drag = false; }
+      }
+      if (drag) { heroDx = dx; heroTitles(); }
+    });
+    function end() {
+      if (sx === null) return;
+      if (drag) {
+        box.classList.remove("dragging");
+        var quick = Date.now() - st < 260 && Math.abs(dx) > 24;
+        var go = (dx < -50 || (quick && dx < 0)) ? 1 : (dx > 50 || (quick && dx > 0)) ? -1 : 0;
+        heroDx = 0;
+        if (go) heroGo(heroI + go); else heroTitles();
+      }
+      sx = null; drag = null; heroStart();
+    }
+    card.addEventListener("pointerup", end);
+    card.addEventListener("pointercancel", end);
+    card.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
   function heroStart() {
     clearInterval(heroTimer);
@@ -294,7 +345,20 @@
     list.addEventListener("mouseover", function (e) { var a = e.target.closest("a[data-i]"); if (a) { heroGo(+a.getAttribute("data-i")); clearInterval(heroTimer); } });
     list.addEventListener("focusin", function (e) { var a = e.target.closest("a[data-i]"); if (a) { heroGo(+a.getAttribute("data-i")); clearInterval(heroTimer); } });
     list.addEventListener("mouseleave", heroStart);
+    heroDx = 0; heroTitles(); setupSwipe();
   }
+  window.addEventListener("resize", heroTitles);
+
+  /* phone menu: drops down from the pill, like Palace */
+  function setMenu(open) {
+    var m = document.getElementById("mmenu"), b = document.getElementById("menuBtn");
+    if (!m || document.body.classList.contains("menu-open") === open) return;
+    document.body.classList.toggle("menu-open", open);
+    b.setAttribute("aria-expanded", String(open)); b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    m.setAttribute("aria-hidden", String(!open)); m.inert = !open;
+    if (open) clearInterval(heroTimer); else if (document.getElementById("heroCard")) heroStart();
+  }
+  PHONE.addEventListener("change", function (e) { if (!e.matches) setMenu(false); });
 
   /* ============================================================== WEAR */
   var filterState = "all";
@@ -542,7 +606,7 @@
   var TITLES = { "": "Home", wear: "Wear", rave: "Rave", listen: "Listen", watch: "Watch", read: "Read" };
   function render() {
     var parts = parse(), sec = parts[0] || "", sub = parts[1];
-    clearInterval(heroTimer); clearInterval(clockT);
+    clearInterval(heroTimer); clearInterval(clockT); setMenu(false);
     if (lastPath !== null) scroll[lastPath] = window.scrollY;
     var path = parts.join("/"), html, theme = sec || "home";
     if (sec === "") html = viewHome();
@@ -622,6 +686,7 @@
   var bag = [];
   function updateBag() {
     document.getElementById("bagCount").textContent = bag.length;
+    document.getElementById("mmCount").textContent = bag.length;
     document.getElementById("bagItems").innerHTML = bag.length ? bag.map(function (id, k) {
       var p = byId(id);
       return '<div class="item"><img src="' + p.views[0].src + '" alt=""><div><strong>' + esc(p.title) + '</strong><br><span class="note">' + p.colour + " · " + CAT[p.cat] + ' · ' + gbp(PRICE[p.cat]) + '</span></div><button data-remove="' + k + '">Remove</button></div>';
@@ -646,6 +711,11 @@
 
   /* ============================================================ EVENTS */
   document.addEventListener("click", function (e) {
+    if (e.target.closest("#menuBtn")) { setMenu(!document.body.classList.contains("menu-open")); return; }
+    if (e.target.closest("#mmBag")) { setMenu(false); openBag(true); return; }
+    var wf = e.target.closest("[data-wfilter]");
+    if (wf) { filterState = wf.getAttribute("data-wfilter"); setMenu(false); if (parse()[0] === "wear" && !parse()[1]) { e.preventDefault(); render(); window.scrollTo(0, 0); } return; }
+    if (e.target.closest("#mmenu a")) { setMenu(false); }
     var j = e.target.closest("[data-jump]");
     if (j) { e.preventDefault(); var el = document.getElementById(j.getAttribute("data-jump")); if (el) el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); return; }
     var t = e.target.closest("[data-filter],[data-lfilter],[data-fxall],[data-track],[data-view],[data-add],[data-remove],[data-zoom],#playBtn,#bagBtn,#drawerClose,#scrim,#lbClose,#lbFit,[data-closebag],#checkoutBtn");
@@ -681,6 +751,7 @@
   document.addEventListener("keydown", function (e) {
     var lb = document.getElementById("lightbox"), parts = parse();
     if (e.key === "Escape") {
+      if (document.body.classList.contains("menu-open")) { setMenu(false); document.getElementById("menuBtn").focus(); return; }
       if (!lb.hidden) { closeLB(); return; }
       if (document.getElementById("drawer").classList.contains("open")) { openBag(false); return; }
       if (parts[0] === "wear" && parts[1]) { location.hash = "#/wear"; return; }

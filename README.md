@@ -21,7 +21,7 @@ One system, five worlds. The black pill nav, the type (Archivo), the footer and 
 | Watch | Bright cash and carry, for Aisle by Aisle | Blue aisle signs, runtimes on yellow shelf edge labels |
 | Read | Magazine on newsprint | Serif headlines, topic filters |
 
-Nav order follows Nico's site map: Rave, Listen, Watch, Read, Wear, Basket. On phones the five verbs stay visible in the pill (one tap to Wear) instead of folding into a menu. Flag this to Nico as a direction choice.
+Nav order follows Nico's site map: Rave, Listen, Watch, Read, Wear, Basket. On phones it works like Palace: the pill shows the logo and Menu, and Menu drops down a blurred sheet with the five verbs, Tees, Caps, Totes, the info links and the basket. The home photo goes edge to edge and swipes sideways, with one headline and one button at the bottom.
 
 Nico's two launch ideas are in as previews: the departures board (home and Rave) and passport stamps (footer; visiting each section stamps it, kept in this browser only).
 

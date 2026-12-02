@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=20">
+<link rel="stylesheet" href="site.css?v=24">
 </head>
 <body data-section="home">
 <a class="skip" href="#view">Skip to content</a>
@@ -25,7 +25,36 @@
     <a class="v wear" href="#/wear" data-route="wear">Wear</a>
     <span class="sep" aria-hidden="true"></span>
     <button class="v" id="bagBtn" aria-haspopup="dialog" aria-controls="drawer"><span class="bag-word">Basket</span><span class="count" id="bagCount" aria-label="items in basket">0</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span class="mw" aria-hidden="true">Menu</span><span class="cw" aria-hidden="true">Close</span></button>
   </nav>
+</div>
+
+<div class="mmenu" id="mmenu" aria-label="Menu" aria-hidden="true" inert>
+  <div class="mm-scroll">
+    <ul class="mm-list">
+      <li><a href="#/rave">Rave</a></li>
+      <li><a href="#/listen">Listen</a></li>
+      <li><a href="#/watch">Watch</a></li>
+      <li><a href="#/read">Read</a></li>
+      <li><a href="#/wear" class="wear" data-wfilter="all">Wear</a></li>
+      <li class="gap"><a href="#/wear" data-wfilter="tee">Tees</a></li>
+      <li><a href="#/wear" data-wfilter="cap">Caps</a></li>
+      <li><a href="#/wear" data-wfilter="tote">Totes</a></li>
+    </ul>
+  </div>
+  <div class="mm-foot">
+    <div class="mm-row">
+      <ul class="mm-small">
+        <li><a href="#/about">About</a></li>
+        <li><a href="#/contact">Contact</a></li>
+        <li><a href="#/faq">FAQ</a></li>
+        <li><a href="#/shipping">Shipping</a></li>
+        <li><a href="#/returns">Returns</a></li>
+      </ul>
+      <button class="mm-bag" id="mmBag" type="button" aria-haspopup="dialog" aria-controls="drawer">Basket <span id="mmCount">0</span></button>
+    </div>
+    <a class="mm-feat" href="#/wear" data-wfilter="all"><span class="mm-ft"><b>Passport collection</b><i>View</i></span><img src="assets/hero/outside-box-02-aisle-five-exports.jpg" alt=""></a>
+  </div>
 </div>
 
 <main id="view" tabindex="-1"></main>
@@ -96,6 +125,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
